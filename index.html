@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control Difuso - Lavadora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Simulador de Lavadora</h1>
+
+    <div class="container">
+        <div class="controls">
+            <h2>Controles de Entrada</h2>
+            
+            <label for="sliderSuciedad">Nivel de Suciedad: <span id="labelSuciedad">5</span></label>
+            <input type="range" id="sliderSuciedad" min="0" max="10" value="5" step="0.1">
+            
+            <label for="sliderGrasa">Nivel de Grasa: <span id="labelGrasa">2</span></label>
+            <input type="range" id="sliderGrasa" min="0" max="10" value="2" step="0.1">
+            
+            <label for="sliderCarga">Tamaño de Carga (kg): <span id="labelCarga">5</span></label>
+            <input type="range" id="sliderCarga" min="0" max="10" value="5" step="0.1">
+
+            <label for="selectTejido">Tipo de Tejido:</label>
+            <select id="selectTejido">
+                <option value="normal" selected>Normal</option>
+                <option value="resistente">Resistente (Algodón, Jean)</option>
+                <option value="delicado">Delicado (Seda, Lana)</option>
+            </select>
+
+            <div class="fis-selector">
+                <h3>Tipo de Inferencia (FIS)</h3>
+                <label>
+                    <input type="radio" name="fis" value="mamdani" checked> Mamdani (Centroide)
+                </label>
+                <label>
+                    <input type="radio" name="fis" value="sugeno"> Sugeno (Media Ponderada)
+                </label>
+            </div>
+
+            <div class="results">
+                <h2>Resultados (Salida)</h2>
+                <h3 id="resultadoTiempo">Tiempo de Lavado: -- min</h3>
+            </div>
+        </div>
+
+        <div class="visualization">
+            <h2>Visualización de la Lógica</h2>
+            
+            <h3>Entradas (Suciedad/Grasa) y Salida (Tiempo)</h3>
+            <canvas id="canvasMFs" width="500" height="150"></canvas>
+            
+            <h3>Proceso de Decisión (Salida Agregada y Defuzzificación)</h3>
+            <canvas id="canvasSalida" width="500" height="200"></canvas>
+        </div>
+        
+        <div class="rule-monitor">
+            <h2>Monitor de Reglas (Fuerza de Activación)</h2>
+            <div id="ruleViz">
+                </div>
+        </div>
+    </div>
+
+    <script src="fuzzy.js"></script>
+</body>
+</html>
